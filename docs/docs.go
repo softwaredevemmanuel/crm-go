@@ -4762,8 +4762,7 @@ const docTemplate = `{
                         "type": "string",
                         "description": "Grade ID",
                         "name": "grade_id",
-                        "in": "path",
-                        "required": true
+                        "in": "path"
                     },
                     {
                         "type": "string",
@@ -18393,6 +18392,288 @@ const docTemplate = `{
                 }
             }
         },
+        "/api/upskill-enrollments": {
+            "get": {
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Upskill Enrollments"
+                ],
+                "summary": "List enrollments (paginated)",
+                "parameters": [
+                    {
+                        "type": "integer",
+                        "description": "Page number",
+                        "name": "page",
+                        "in": "query"
+                    },
+                    {
+                        "type": "integer",
+                        "description": "Items per page",
+                        "name": "limit",
+                        "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "description": "Search by user name or email",
+                        "name": "search",
+                        "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "description": "Filter by status",
+                        "name": "status",
+                        "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "description": "Filter by program UUID",
+                        "name": "program_id",
+                        "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "description": "Filter by user UUID",
+                        "name": "user_id",
+                        "in": "query"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/dto.PaginatedEnrollmentsResponse"
+                        }
+                    }
+                }
+            },
+            "post": {
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Upskill Enrollments"
+                ],
+                "summary": "Enroll a user in a program",
+                "parameters": [
+                    {
+                        "description": "Enrollment payload",
+                        "name": "payload",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/dto.CreateEnrollmentRequest"
+                        }
+                    }
+                ],
+                "responses": {
+                    "201": {
+                        "description": "Created",
+                        "schema": {
+                            "$ref": "#/definitions/dto.SingleEnrollmentResponse"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "schema": {
+                            "$ref": "#/definitions/dto.ErrorResponse"
+                        }
+                    },
+                    "404": {
+                        "description": "User or program not found",
+                        "schema": {
+                            "$ref": "#/definitions/dto.ErrorResponse"
+                        }
+                    },
+                    "409": {
+                        "description": "Already enrolled",
+                        "schema": {
+                            "$ref": "#/definitions/dto.ErrorResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "/api/upskill-enrollments/bulk": {
+            "post": {
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Upskill Enrollments"
+                ],
+                "summary": "Enroll multiple users in a program",
+                "parameters": [
+                    {
+                        "description": "Bulk enroll payload",
+                        "name": "payload",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/dto.BulkEnrollRequest"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/dto.BulkEnrollResponse"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "schema": {
+                            "$ref": "#/definitions/dto.ErrorResponse"
+                        }
+                    },
+                    "404": {
+                        "description": "Program not found",
+                        "schema": {
+                            "$ref": "#/definitions/dto.ErrorResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "/api/upskill-enrollments/{id}": {
+            "get": {
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Upskill Enrollments"
+                ],
+                "summary": "Get an enrollment by ID",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Enrollment UUID",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/dto.SingleEnrollmentResponse"
+                        }
+                    },
+                    "404": {
+                        "description": "Not Found",
+                        "schema": {
+                            "$ref": "#/definitions/dto.ErrorResponse"
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Upskill Enrollments"
+                ],
+                "summary": "Unenroll (delete enrollment)",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Enrollment UUID",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "No Content"
+                    },
+                    "404": {
+                        "description": "Not Found",
+                        "schema": {
+                            "$ref": "#/definitions/dto.ErrorResponse"
+                        }
+                    }
+                }
+            },
+            "patch": {
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Upskill Enrollments"
+                ],
+                "summary": "Update enrollment status",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Enrollment UUID",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "description": "Fields to update",
+                        "name": "payload",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/dto.UpdateEnrollmentRequest"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/dto.SingleEnrollmentResponse"
+                        }
+                    }
+                }
+            }
+        },
         "/api/upskill-programs": {
             "get": {
                 "security": [
@@ -18513,6 +18794,72 @@ const docTemplate = `{
                         "description": "Name already exists",
                         "schema": {
                             "$ref": "#/definitions/dto.ErrorResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "/api/upskill-programs-enrollment/{program_id}/enrollments": {
+            "get": {
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Upskill Enrollments"
+                ],
+                "summary": "List enrollments for a specific program",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Program UUID",
+                        "name": "program_id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/dto.PaginatedEnrollmentsResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "/api/upskill-programs-enrollment/{program_id}/enrollments/stats": {
+            "get": {
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Upskill Enrollments"
+                ],
+                "summary": "Get enrollment stats for a program",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Program UUID",
+                        "name": "program_id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/dto.EnrollmentStatsResponse"
                         }
                     }
                 }
@@ -21977,6 +22324,46 @@ const docTemplate = `{
                 }
             }
         },
+        "dto.BulkEnrollRequest": {
+            "type": "object",
+            "required": [
+                "program_id",
+                "user_ids"
+            ],
+            "properties": {
+                "program_id": {
+                    "type": "string"
+                },
+                "user_ids": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                        "type": "string"
+                    }
+                }
+            }
+        },
+        "dto.BulkEnrollResponse": {
+            "type": "object",
+            "properties": {
+                "enrolled": {
+                    "type": "integer"
+                },
+                "message": {
+                    "type": "string",
+                    "example": "Enrolled 5 users."
+                },
+                "skipped": {
+                    "type": "integer"
+                },
+                "skipped_ids": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                }
+            }
+        },
         "dto.CampaignResponse": {
             "type": "object",
             "properties": {
@@ -22393,6 +22780,31 @@ const docTemplate = `{
                     "minLength": 2
                 },
                 "status": {
+                    "type": "string"
+                }
+            }
+        },
+        "dto.CreateEnrollmentRequest": {
+            "type": "object",
+            "required": [
+                "program_id",
+                "user_id"
+            ],
+            "properties": {
+                "program_id": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "string",
+                    "enum": [
+                        "enrolled",
+                        "in_progress",
+                        "completed",
+                        "dropped",
+                        "suspended"
+                    ]
+                },
+                "user_id": {
                     "type": "string"
                 }
             }
@@ -23533,26 +23945,79 @@ const docTemplate = `{
             ],
             "properties": {
                 "courses": {
+                    "description": "Courses",
                     "type": "array",
                     "items": {
                         "$ref": "#/definitions/dto.ProgramCourseInput"
                     }
                 },
+                "cover_image_url": {
+                    "type": "string"
+                },
                 "description": {
                     "type": "string",
                     "maxLength": 5000
                 },
+                "discount_cents": {
+                    "type": "integer",
+                    "minimum": 0
+                },
+                "discount_percent": {
+                    "type": "number",
+                    "maximum": 100,
+                    "minimum": 0
+                },
+                "image": {
+                    "description": "Media",
+                    "type": "string"
+                },
+                "intro_video_url": {
+                    "type": "string"
+                },
                 "is_active": {
                     "type": "boolean"
+                },
+                "learning_outcomes": {
+                    "description": "Content",
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "level": {
+                    "description": "Classification",
+                    "type": "string",
+                    "enum": [
+                        "beginner",
+                        "intermediate",
+                        "advanced"
+                    ]
                 },
                 "name": {
                     "type": "string",
                     "maxLength": 150,
                     "minLength": 2
                 },
+                "price_cents": {
+                    "description": "Pricing \u0026 discount",
+                    "type": "integer",
+                    "minimum": 0
+                },
+                "requirements": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
                 "slug": {
                     "type": "string",
                     "maxLength": 150
+                },
+                "thumbnail_url": {
+                    "type": "string"
+                },
+                "video_url": {
+                    "type": "string"
                 }
             }
         },
@@ -23584,6 +24049,100 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "updated_at": {
+                    "type": "string"
+                }
+            }
+        },
+        "dto.EnrollmentProgramMini": {
+            "type": "object",
+            "properties": {
+                "id": {
+                    "type": "string"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "slug": {
+                    "type": "string"
+                }
+            }
+        },
+        "dto.EnrollmentResponse": {
+            "type": "object",
+            "properties": {
+                "created_at": {
+                    "type": "string"
+                },
+                "enrolled_at": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "program": {
+                    "$ref": "#/definitions/dto.EnrollmentProgramMini"
+                },
+                "program_id": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "string"
+                },
+                "updated_at": {
+                    "type": "string"
+                },
+                "user": {
+                    "description": "Embedded relations (only when preloaded)",
+                    "allOf": [
+                        {
+                            "$ref": "#/definitions/dto.EnrollmentUserMini"
+                        }
+                    ]
+                },
+                "user_id": {
+                    "type": "string"
+                }
+            }
+        },
+        "dto.EnrollmentStatsResponse": {
+            "type": "object",
+            "properties": {
+                "completed": {
+                    "type": "integer"
+                },
+                "dropped": {
+                    "type": "integer"
+                },
+                "enrolled": {
+                    "type": "integer"
+                },
+                "in_progress": {
+                    "type": "integer"
+                },
+                "program_id": {
+                    "type": "string"
+                },
+                "suspended": {
+                    "type": "integer"
+                },
+                "total": {
+                    "type": "integer"
+                }
+            }
+        },
+        "dto.EnrollmentUserMini": {
+            "type": "object",
+            "properties": {
+                "email": {
+                    "type": "string"
+                },
+                "first_name": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "last_name": {
                     "type": "string"
                 }
             }
@@ -24291,6 +24850,29 @@ const docTemplate = `{
                 }
             }
         },
+        "dto.PaginatedEnrollmentsResponse": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/dto.EnrollmentResponse"
+                    }
+                },
+                "limit": {
+                    "type": "integer"
+                },
+                "page": {
+                    "type": "integer"
+                },
+                "total": {
+                    "type": "integer"
+                },
+                "total_pages": {
+                    "type": "integer"
+                }
+            }
+        },
         "dto.PaginatedInvoiceItemsResponse": {
             "type": "object",
             "properties": {
@@ -24736,6 +25318,14 @@ const docTemplate = `{
             "properties": {
                 "data": {
                     "$ref": "#/definitions/dto.CampaignResponse"
+                }
+            }
+        },
+        "dto.SingleEnrollmentResponse": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "$ref": "#/definitions/dto.EnrollmentResponse"
                 }
             }
         },
@@ -25512,6 +26102,21 @@ const docTemplate = `{
                 },
                 "status": {
                     "type": "string"
+                }
+            }
+        },
+        "dto.UpdateEnrollmentRequest": {
+            "type": "object",
+            "properties": {
+                "status": {
+                    "type": "string",
+                    "enum": [
+                        "enrolled",
+                        "in_progress",
+                        "completed",
+                        "dropped",
+                        "suspended"
+                    ]
                 }
             }
         },
@@ -26337,21 +26942,69 @@ const docTemplate = `{
                         "$ref": "#/definitions/dto.ProgramCourseInput"
                     }
                 },
+                "cover_image_url": {
+                    "type": "string"
+                },
                 "description": {
                     "type": "string",
                     "maxLength": 5000
                 },
+                "discount_cents": {
+                    "type": "integer",
+                    "minimum": 0
+                },
+                "discount_percent": {
+                    "type": "number",
+                    "maximum": 100,
+                    "minimum": 0
+                },
+                "image": {
+                    "type": "string"
+                },
+                "intro_video_url": {
+                    "type": "string"
+                },
                 "is_active": {
                     "type": "boolean"
+                },
+                "learning_outcomes": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "level": {
+                    "type": "string",
+                    "enum": [
+                        "beginner",
+                        "intermediate",
+                        "advanced"
+                    ]
                 },
                 "name": {
                     "type": "string",
                     "maxLength": 150,
                     "minLength": 2
                 },
+                "price_cents": {
+                    "type": "integer",
+                    "minimum": 0
+                },
+                "requirements": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
                 "slug": {
                     "type": "string",
                     "maxLength": 150
+                },
+                "thumbnail_url": {
+                    "type": "string"
+                },
+                "video_url": {
+                    "type": "string"
                 }
             }
         },
@@ -26422,25 +27075,67 @@ const docTemplate = `{
                         "$ref": "#/definitions/dto.ProgramCourseResponse"
                     }
                 },
+                "cover_image_url": {
+                    "type": "string"
+                },
                 "created_at": {
                     "type": "string"
                 },
                 "description": {
                     "type": "string"
                 },
+                "discount_cents": {
+                    "type": "integer"
+                },
+                "discount_percent": {
+                    "type": "number"
+                },
                 "id": {
+                    "type": "string"
+                },
+                "image": {
+                    "type": "string"
+                },
+                "intro_video_url": {
                     "type": "string"
                 },
                 "is_active": {
                     "type": "boolean"
                 },
+                "learning_outcomes": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "level": {
+                    "type": "string"
+                },
                 "name": {
                     "type": "string"
+                },
+                "price_cents": {
+                    "type": "integer"
+                },
+                "requirements": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
                 },
                 "slug": {
                     "type": "string"
                 },
+                "subtotal_cents": {
+                    "type": "integer"
+                },
+                "thumbnail_url": {
+                    "type": "string"
+                },
                 "updated_at": {
+                    "type": "string"
+                },
+                "video_url": {
                     "type": "string"
                 }
             }

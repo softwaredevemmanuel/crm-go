@@ -5,15 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Verify Your Email</title>
     <style>
-      * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
       body {
-        font-family:
-          -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial,
-          sans-serif;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
         line-height: 1.6;
         color: #1a202c;
         background: #f7fafc;
@@ -32,34 +26,14 @@
         padding: 40px 30px 30px;
         text-align: center;
       }
-      .header h1 {
-        color: #ffffff;
-        font-size: 28px;
-        font-weight: 700;
-        margin-bottom: 5px;
-      }
-      .header p {
-        color: rgba(255, 255, 255, 0.8);
-        font-size: 16px;
-      }
-      .content {
-        padding: 40px 35px 35px;
-      }
-      .greeting {
-        font-size: 18px;
-        font-weight: 600;
-        color: #134574;
-        margin-bottom: 15px;
-      }
-      .greeting span {
-        color: #f13178;
-      }
-      .message {
-        color: #4a5568;
-        font-size: 16px;
-        margin: 10px 0 20px;
-        line-height: 1.8;
-      }
+      .header h1 { color: #ffffff; font-size: 28px; font-weight: 700; margin-bottom: 5px; }
+      .header p { color: rgba(255, 255, 255, 0.8); font-size: 16px; }
+      .content { padding: 40px 35px 35px; }
+      .greeting { font-size: 18px; font-weight: 600; color: #134574; margin-bottom: 15px; }
+      .greeting span { color: #f13178; }
+      .message { color: #4a5568; font-size: 16px; margin: 10px 0 20px; line-height: 1.8; }
+      
+      /* Verification Box */
       .verification-box {
         background: linear-gradient(135deg, #f7fafc 0%, #edf2f7 100%);
         border-radius: 12px;
@@ -68,17 +42,9 @@
         text-align: center;
         border: 2px dashed #e2e8f0;
       }
-      .verification-box .icon {
-        font-size: 48px;
-        margin-bottom: 15px;
-        display: block;
-      }
-      .verification-box h3 {
-        color: #134574;
-        font-size: 18px;
-        font-weight: 600;
-        margin-bottom: 10px;
-      }
+      .verification-box .icon { font-size: 48px; margin-bottom: 15px; display: block; }
+      .verification-box h3 { color: #134574; font-size: 18px; font-weight: 600; margin-bottom: 10px; }
+      .verification-box p { color: #4a5568; font-size: 14px; margin-bottom: 20px; }
       .btn {
         display: inline-block;
         padding: 14px 40px;
@@ -91,16 +57,10 @@
         box-shadow: 0 4px 15px rgba(241, 49, 120, 0.3);
         transition: all 0.3s ease;
       }
-      .btn:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 8px 25px rgba(241, 49, 120, 0.4);
-      }
-      .divider {
-        border: none;
-        height: 1px;
-        background: linear-gradient(90deg, transparent, #e2e8f0, transparent);
-        margin: 25px 0;
-      }
+      .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(241, 49, 120, 0.4); }
+      
+      .divider { border: none; height: 1px; background: linear-gradient(90deg, transparent, #e2e8f0, transparent); margin: 25px 0; }
+      
       .token-box {
         background: #f7fafc;
         border: 1px solid #e2e8f0;
@@ -112,6 +72,7 @@
         word-break: break-all;
         margin-top: 8px;
       }
+      
       .warning-box {
         background: #fefcbf;
         border: 1px solid #f6e05e;
@@ -119,48 +80,69 @@
         padding: 15px 20px;
         margin: 20px 0;
       }
-      .warning-box .text {
-        font-size: 14px;
-        color: #744210;
-        line-height: 1.6;
+      .warning-box .text { font-size: 14px; color: #744210; line-height: 1.6; }
+
+      /* Credentials Box */
+      .credentials-box {
+        background: #ffffff;
+        border: 2px solid #f13178;
+        border-radius: 12px;
+        padding: 25px;
+        margin: 25px 0;
+        position: relative;
       }
-      .footer {
+      .credentials-box .badge {
+        display: inline-block;
+        background: #f13178;
+        color: #ffffff;
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        padding: 5px 12px;
+        border-radius: 20px;
+        margin-bottom: 15px;
+      }
+      .credentials-box h3 { color: #134574; font-size: 17px; font-weight: 700; margin-bottom: 4px; }
+      .credentials-box .subtitle { color: #718096; font-size: 13px; margin-bottom: 18px; }
+      
+      .cred-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 12px 16px;
         background: #f7fafc;
-        padding: 30px 35px;
-        text-align: center;
-        border-top: 1px solid #e2e8f0;
+        border-radius: 8px;
+        margin-bottom: 10px;
+        border: 1px solid #e2e8f0;
       }
-      .footer p {
-        color: #718096;
-        font-size: 13px;
-        line-height: 1.8;
+      .cred-row:last-child { margin-bottom: 0; }
+      .cred-label { font-size: 12px; font-weight: 600; color: #718096; text-transform: uppercase; letter-spacing: 0.5px; }
+      
+      .cred-value {
+        font-family: "Courier New", monospace;
+        font-size: 15px;
+        font-weight: 700;
+        color: #f13178; /* Pink to indicate secret */
+        word-break: break-all;
+        text-align: right;
+        margin-left: 15px;
+        letter-spacing: 1px;
       }
-      .footer .copyright {
-        margin-top: 15px;
-        font-size: 12px;
-        color: #a0aec0;
-      }
+
+      .footer { background: #f7fafc; padding: 30px 35px; text-align: center; border-top: 1px solid #e2e8f0; }
+      .footer p { color: #718096; font-size: 13px; line-height: 1.8; }
+      .footer .copyright { margin-top: 15px; font-size: 12px; color: #a0aec0; }
+
       @media (max-width: 480px) {
-        .header {
-          padding: 30px 20px 25px;
-        }
-        .header h1 {
-          font-size: 22px;
-        }
-        .content {
-          padding: 25px 20px;
-        }
-        .verification-box {
-          padding: 20px;
-        }
-        .btn {
-          display: block;
-          text-align: center;
-          padding: 14px 20px;
-        }
-        .footer {
-          padding: 20px 20px;
-        }
+        .header { padding: 30px 20px 25px; }
+        .header h1 { font-size: 22px; }
+        .content { padding: 25px 20px; }
+        .verification-box { padding: 20px; }
+        .btn { display: block; text-align: center; padding: 14px 20px; }
+        .footer { padding: 20px 20px; }
+        .cred-row { flex-direction: column; align-items: flex-start; }
+        .cred-value { text-align: left; margin-left: 0; margin-top: 4px; }
       }
     </style>
   </head>
@@ -176,42 +158,49 @@
           Thanks for creating an account with <strong>EduTech</strong>. Please
           verify your email address to unlock all features and start learning.
         </p>
+
+        <!-- ============ LOGIN CREDENTIALS ============ -->
+        <div class="credentials-box">
+          <span class="badge">Confidential</span>
+          <h3>Your Login Details</h3>
+          <p class="subtitle">Keep these details safe. Do not share them with anyone.</p>
+
+          <div class="cred-row">
+            <span class="cred-label">Login ID</span>
+            <span class="cred-value">{{.LoginID}}</span>
+          </div>
+
+        </div>
+        <!-- ============ /LOGIN CREDENTIALS ============ -->
+
         <div class="verification-box">
           <span class="icon">📧</span>
           <h3>Verify Your Email</h3>
           <p>Click the button below to verify your email address</p>
           <a href="{{.VerificationURL}}" class="btn">Verify Email →</a>
         </div>
+
         <hr class="divider" />
+
         <div style="margin: 20px 0 10px">
-          <div
-            style="
-              font-size: 13px;
-              color: #718096;
-              font-weight: 500;
-              text-transform: uppercase;
-              letter-spacing: 0.5px;
-            "
-          >
+          <div style="font-size: 13px; color: #718096; font-weight: 500; text-transform: uppercase; letter-spacing: 0.5px;">
             Or use this link
           </div>
           <div class="token-box">{{.VerificationURL}}</div>
         </div>
+
         <div class="warning-box">
           <div class="text">
+            <strong>🔐 For your security:</strong> Please change this temporary password immediately after your first login.<br /><br />
             <strong>⏰ This verification link will expire in 24 hours.</strong>
-            If you didn't create an account with EduTech, you can safely ignore
-            this email.
+            If you didn't create an account with EduTech, you can safely ignore this email.
           </div>
         </div>
       </div>
       <div class="footer">
-        <p>
-          <strong>EduTech</strong> — Empowering Education Through Technology
-        </p>
+        <p><strong>EduTech</strong> — Empowering Education Through Technology</p>
         <div class="copyright">
-          © {{.Year}} EduTech. All rights reserved.<br />This is an automated
-          message, please do not reply.
+          © {{.Year}} EduTech. All rights reserved.<br />This is an automated message, please do not reply.
         </div>
       </div>
     </div>

@@ -157,6 +157,7 @@ func main() {
 	routes.InvoiceRoutes(&r.RouterGroup, config.DB)
 	routes.PaymentRoutes(&r.RouterGroup, config.DB)
 	routes.UpskillProgramRoutes(&r.RouterGroup, config.DB)
+	routes.UpskillEnrollmentRoutes(&r.RouterGroup, config.DB)
 
 
 	// Example curl command to clear DB (replace with your server address):

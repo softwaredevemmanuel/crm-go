@@ -265,7 +265,7 @@ func SendEmail(emailData EmailData) error {
 }
 
 // SendVerificationEmail sends email verification link
-func (s *EmailService) SendVerificationEmail(to, firstName, lastName, token, frontendURL string) error {
+func (s *EmailService) SendVerificationEmail(to, firstName, lastName, token, frontendURL, loginID string) error {
 	verificationURL := fmt.Sprintf("%s/verify-email?token=%s", frontendURL, token)
 
 	emailData := EmailData{
@@ -279,6 +279,7 @@ func (s *EmailService) SendVerificationEmail(to, firstName, lastName, token, fro
 			"Token":           token,
 			"Email":           to,
 			"Year":            2024,
+			"LoginID":         loginID,
 		},
 	}
 

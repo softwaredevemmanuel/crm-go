@@ -157,7 +157,7 @@ func (h *StudentEnrollmentHandler) BulkCreateStudentEnrollments(c *gin.Context) 
 // @Produce json
 // @Param student_id query string false "Filter by student ID"
 // @Param arm_id query string false "Filter by arm ID"
-// @Param grade_id path string true "Grade ID"
+// @Param grade_id path string false "Grade ID"
 // @Param status query string false "Filter by status"
 // @Param is_verified query bool false "Filter by verification status"
 // @Param page query int false "Page number" default(1)

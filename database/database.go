@@ -89,6 +89,7 @@ func MigrateDatabase() {
 	db.AutoMigrate(&models.Payment{})
 	db.AutoMigrate(&models.UpskillProgram{})
 	db.AutoMigrate(&models.UpskillProgramCourse{})
+	db.AutoMigrate(&models.UpskillEnrollment{})
 
 	log.Println("✅ Database migrated successfully")
 

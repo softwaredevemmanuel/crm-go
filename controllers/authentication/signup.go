@@ -76,6 +76,7 @@ func SignUp(c *gin.Context) {
 		IsVerified: false, // User starts as unverified
 		CreatedAt:  time.Now(),
 		UpdatedAt:  time.Now(),
+		LoginID: "QWERTY",
 	}
 
 	// Save user to database
@@ -139,6 +140,7 @@ func SignUp(c *gin.Context) {
 		user.LastName,
 		token,
 		frontendURL,
+		user.LoginID,
 	)
 
 	if err != nil {

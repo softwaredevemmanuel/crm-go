@@ -16,7 +16,7 @@ import (
 )
 
 type EmailSender interface {
-	SendVerificationEmail(email, firstName, lastName, token, frontendURL string) error
+	SendVerificationEmail(email, firstName, lastName, token, frontendURL, loginID string) error
 	SendPasswordResetEmail(email, firstName, lastName, token, frontendURL string) error
 }
 
@@ -90,7 +90,7 @@ func (s *AuthService) SendVerificationEmail(req *dto.SendVerificationEmailReques
 	}
 
 	// Send email
-	if err := s.emailService.SendVerificationEmail(user.Email, user.FirstName, user.LastName, token, s.frontendURL); err != nil {
+	if err := s.emailService.SendVerificationEmail(user.Email, user.FirstName, user.LastName, token, s.frontendURL, user.LoginID); err != nil {
 		return err
 	}
 
@@ -302,7 +302,7 @@ func (s *AuthService) ResendVerificationEmail(email string) error {
 	}
 
 	// Send email
-	if err := s.emailService.SendVerificationEmail(user.Email, user.FirstName, user.LastName, token, s.frontendURL); err != nil {
+	if err := s.emailService.SendVerificationEmail(user.Email, user.FirstName, user.LastName, token, s.frontendURL, user.LoginID); err != nil {
 		return err
 	}
 
