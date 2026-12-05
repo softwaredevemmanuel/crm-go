@@ -2785,6 +2785,163 @@ const docTemplate = `{
                 }
             }
         },
+        "/api/beneficiaries": {
+            "get": {
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Beneficiariesm"
+                ],
+                "summary": "List all beneficiaries (Flutterwave)",
+                "parameters": [
+                    {
+                        "type": "integer",
+                        "default": 1,
+                        "description": "Page number",
+                        "name": "page",
+                        "in": "query"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/dto.BeneficiaryListResponse"
+                        }
+                    }
+                }
+            },
+            "post": {
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Beneficiariesm"
+                ],
+                "summary": "Create a transfer beneficiary (Flutterwave)",
+                "parameters": [
+                    {
+                        "description": "Beneficiary payload",
+                        "name": "payload",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/dto.CreateBeneficiaryRequest"
+                        }
+                    }
+                ],
+                "responses": {
+                    "201": {
+                        "description": "Created",
+                        "schema": {
+                            "$ref": "#/definitions/dto.BeneficiarySingleResponse"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "schema": {
+                            "$ref": "#/definitions/dto.ErrorResponse"
+                        }
+                    },
+                    "502": {
+                        "description": "Upstream Flutterwave error",
+                        "schema": {
+                            "$ref": "#/definitions/dto.ErrorResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "/api/beneficiaries/{id}": {
+            "get": {
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Beneficiariesmee"
+                ],
+                "summary": "Fetch a beneficiary by ID (Flutterwave)",
+                "parameters": [
+                    {
+                        "type": "integer",
+                        "description": "Beneficiary ID",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/dto.BeneficiarySingleResponse"
+                        }
+                    },
+                    "404": {
+                        "description": "Not Found",
+                        "schema": {
+                            "$ref": "#/definitions/dto.ErrorResponse"
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Beneficiariesmee"
+                ],
+                "summary": "Delete a beneficiary (Flutterwave)",
+                "parameters": [
+                    {
+                        "type": "integer",
+                        "description": "Beneficiary ID",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/dto.BeneficiaryDeleteResponse"
+                        }
+                    },
+                    "404": {
+                        "description": "Not Found",
+                        "schema": {
+                            "$ref": "#/definitions/dto.ErrorResponse"
+                        }
+                    }
+                }
+            }
+        },
         "/api/categories": {
             "post": {
                 "security": [
@@ -21930,6 +22087,85 @@ const docTemplate = `{
                 }
             }
         },
+        "dto.BeneficiaryData": {
+            "type": "object",
+            "properties": {
+                "account_number": {
+                    "type": "string"
+                },
+                "bank_code": {
+                    "type": "string"
+                },
+                "bank_name": {
+                    "type": "string"
+                },
+                "created_at": {
+                    "type": "string"
+                },
+                "full_name": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "integer"
+                }
+            }
+        },
+        "dto.BeneficiaryDeleteResponse": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "type": "string"
+                },
+                "message": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "string"
+                }
+            }
+        },
+        "dto.BeneficiaryListMeta": {
+            "type": "object",
+            "properties": {
+                "page_info": {
+                    "$ref": "#/definitions/dto.PageInfo"
+                }
+            }
+        },
+        "dto.BeneficiaryListResponse": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/dto.BeneficiaryData"
+                    }
+                },
+                "message": {
+                    "type": "string"
+                },
+                "meta": {
+                    "$ref": "#/definitions/dto.BeneficiaryListMeta"
+                },
+                "status": {
+                    "type": "string"
+                }
+            }
+        },
+        "dto.BeneficiarySingleResponse": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "$ref": "#/definitions/dto.BeneficiaryData"
+                },
+                "message": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "string"
+                }
+            }
+        },
         "dto.BulkAssignClassTeachersRequest": {
             "type": "object",
             "required": [
@@ -22663,6 +22899,36 @@ const docTemplate = `{
                         "inactive",
                         "archived"
                     ]
+                }
+            }
+        },
+        "dto.CreateBeneficiaryRequest": {
+            "type": "object",
+            "required": [
+                "account_bank",
+                "account_number",
+                "beneficiary_name"
+            ],
+            "properties": {
+                "account_bank": {
+                    "description": "e.g. \"044\"",
+                    "type": "string"
+                },
+                "account_number": {
+                    "description": "e.g. \"0690000032\"",
+                    "type": "string"
+                },
+                "bank_name": {
+                    "description": "e.g. \"ACCESS BANK NIGERIA\"",
+                    "type": "string"
+                },
+                "beneficiary_name": {
+                    "description": "e.g. \"Flutterwave Developers\"",
+                    "type": "string"
+                },
+                "currency": {
+                    "description": "e.g. \"NGN\"",
+                    "type": "string"
                 }
             }
         },
@@ -24823,6 +25089,20 @@ const docTemplate = `{
                     "type": "integer"
                 },
                 "unread": {
+                    "type": "integer"
+                }
+            }
+        },
+        "dto.PageInfo": {
+            "type": "object",
+            "properties": {
+                "current_page": {
+                    "type": "integer"
+                },
+                "total": {
+                    "type": "integer"
+                },
+                "total_pages": {
                     "type": "integer"
                 }
             }

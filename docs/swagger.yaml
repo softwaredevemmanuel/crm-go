@@ -652,6 +652,57 @@ definitions:
     required:
     - item_id
     type: object
+  dto.BeneficiaryData:
+    properties:
+      account_number:
+        type: string
+      bank_code:
+        type: string
+      bank_name:
+        type: string
+      created_at:
+        type: string
+      full_name:
+        type: string
+      id:
+        type: integer
+    type: object
+  dto.BeneficiaryDeleteResponse:
+    properties:
+      data:
+        type: string
+      message:
+        type: string
+      status:
+        type: string
+    type: object
+  dto.BeneficiaryListMeta:
+    properties:
+      page_info:
+        $ref: '#/definitions/dto.PageInfo'
+    type: object
+  dto.BeneficiaryListResponse:
+    properties:
+      data:
+        items:
+          $ref: '#/definitions/dto.BeneficiaryData'
+        type: array
+      message:
+        type: string
+      meta:
+        $ref: '#/definitions/dto.BeneficiaryListMeta'
+      status:
+        type: string
+    type: object
+  dto.BeneficiarySingleResponse:
+    properties:
+      data:
+        $ref: '#/definitions/dto.BeneficiaryData'
+      message:
+        type: string
+      status:
+        type: string
+    type: object
   dto.BulkAssignClassTeachersRequest:
     properties:
       assignments:
@@ -1157,6 +1208,28 @@ definitions:
     required:
     - grade_id
     - name
+    type: object
+  dto.CreateBeneficiaryRequest:
+    properties:
+      account_bank:
+        description: e.g. "044"
+        type: string
+      account_number:
+        description: e.g. "0690000032"
+        type: string
+      bank_name:
+        description: e.g. "ACCESS BANK NIGERIA"
+        type: string
+      beneficiary_name:
+        description: e.g. "Flutterwave Developers"
+        type: string
+      currency:
+        description: e.g. "NGN"
+        type: string
+    required:
+    - account_bank
+    - account_number
+    - beneficiary_name
     type: object
   dto.CreateCampaignRequest:
     properties:
@@ -2667,6 +2740,15 @@ definitions:
       total:
         type: integer
       unread:
+        type: integer
+    type: object
+  dto.PageInfo:
+    properties:
+      current_page:
+        type: integer
+      total:
+        type: integer
+      total_pages:
         type: integer
     type: object
   dto.PaginatedCampaignsResponse:
@@ -6563,6 +6645,103 @@ paths:
       summary: Verify password reset token
       tags:
       - Authentication
+  /api/beneficiaries:
+    get:
+      parameters:
+      - default: 1
+        description: Page number
+        in: query
+        name: page
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.BeneficiaryListResponse'
+      security:
+      - BearerAuth: []
+      summary: List all beneficiaries (Flutterwave)
+      tags:
+      - Beneficiariesm
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Beneficiary payload
+        in: body
+        name: payload
+        required: true
+        schema:
+          $ref: '#/definitions/dto.CreateBeneficiaryRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/dto.BeneficiarySingleResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+        "502":
+          description: Upstream Flutterwave error
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Create a transfer beneficiary (Flutterwave)
+      tags:
+      - Beneficiariesm
+  /api/beneficiaries/{id}:
+    delete:
+      parameters:
+      - description: Beneficiary ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.BeneficiaryDeleteResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Delete a beneficiary (Flutterwave)
+      tags:
+      - Beneficiariesmee
+    get:
+      parameters:
+      - description: Beneficiary ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.BeneficiarySingleResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Fetch a beneficiary by ID (Flutterwave)
+      tags:
+      - Beneficiariesmee
   /api/categories:
     post:
       consumes:
