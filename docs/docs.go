@@ -14185,6 +14185,129 @@ const docTemplate = `{
                 }
             }
         },
+        "/api/payments/card/charge": {
+            "post": {
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "description": "Send card details to Flutterwave. Response indicates next action: pin, otp, redirect, or verify.",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Card Payments"
+                ],
+                "summary": "Initiate a card charge (step 1)",
+                "parameters": [
+                    {
+                        "description": "Card charge payload",
+                        "name": "payload",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/dto.InitiateCardChargeRequest"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/dto.CardPaymentActionResponse"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "schema": {
+                            "$ref": "#/definitions/dto.ErrorResponse"
+                        }
+                    },
+                    "502": {
+                        "description": "Flutterwave error",
+                        "schema": {
+                            "$ref": "#/definitions/dto.ErrorResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "/api/payments/card/validate": {
+            "post": {
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Card Payments"
+                ],
+                "summary": "Validate a card charge with OTP (step 2, if required)",
+                "parameters": [
+                    {
+                        "description": "OTP validation payload",
+                        "name": "payload",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/dto.ValidateCardOTPRequest"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/dto.CardPaymentActionResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "/api/payments/transactions/{id}/verify": {
+            "get": {
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "description": "Always call this before giving value. Checks status, amount, and currency.",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Card Payments"
+                ],
+                "summary": "Verify a transaction (final failsafe)",
+                "parameters": [
+                    {
+                        "type": "integer",
+                        "description": "Flutterwave transaction ID",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/dto.FlutterwaveVerifyResponse"
+                        }
+                    }
+                }
+            }
+        },
         "/api/payments/{id}": {
             "get": {
                 "security": [
@@ -22662,6 +22785,58 @@ const docTemplate = `{
                 }
             }
         },
+        "dto.CardAuthorizationRequest": {
+            "type": "object",
+            "properties": {
+                "address": {
+                    "type": "string"
+                },
+                "city": {
+                    "type": "string"
+                },
+                "country": {
+                    "type": "string"
+                },
+                "mode": {
+                    "type": "string"
+                },
+                "pin": {
+                    "type": "integer"
+                },
+                "state": {
+                    "type": "string"
+                },
+                "zipcode": {
+                    "type": "string"
+                }
+            }
+        },
+        "dto.CardPaymentActionResponse": {
+            "type": "object",
+            "properties": {
+                "auth_url": {
+                    "type": "string"
+                },
+                "flw_ref": {
+                    "type": "string"
+                },
+                "message": {
+                    "type": "string"
+                },
+                "raw_status": {
+                    "type": "string"
+                },
+                "requires_action": {
+                    "type": "string"
+                },
+                "success": {
+                    "type": "boolean"
+                },
+                "transaction_id": {
+                    "type": "integer"
+                }
+            }
+        },
         "dto.ClassGradeListResponse": {
             "type": "object",
             "properties": {
@@ -24432,6 +24607,63 @@ const docTemplate = `{
                 }
             }
         },
+        "dto.FlutterwaveVerifyResponse": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "type": "object",
+                    "properties": {
+                        "amount": {
+                            "type": "number"
+                        },
+                        "charged_amount": {
+                            "type": "number"
+                        },
+                        "created_at": {
+                            "type": "string"
+                        },
+                        "currency": {
+                            "type": "string"
+                        },
+                        "customer": {
+                            "type": "object",
+                            "properties": {
+                                "email": {
+                                    "type": "string"
+                                },
+                                "id": {
+                                    "type": "integer"
+                                },
+                                "name": {
+                                    "type": "string"
+                                }
+                            }
+                        },
+                        "flw_ref": {
+                            "type": "string"
+                        },
+                        "id": {
+                            "type": "integer"
+                        },
+                        "payment_type": {
+                            "type": "string"
+                        },
+                        "status": {
+                            "type": "string"
+                        },
+                        "tx_ref": {
+                            "type": "string"
+                        }
+                    }
+                },
+                "message": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "string"
+                }
+            }
+        },
         "dto.FulfillInventoryRequestRequest": {
             "type": "object",
             "required": [
@@ -24628,6 +24860,55 @@ const docTemplate = `{
                 },
                 "is_primary": {
                     "type": "boolean"
+                }
+            }
+        },
+        "dto.InitiateCardChargeRequest": {
+            "type": "object",
+            "required": [
+                "amount",
+                "card_number",
+                "currency",
+                "cvv",
+                "email",
+                "expiry_month",
+                "expiry_year",
+                "tx_ref"
+            ],
+            "properties": {
+                "amount": {},
+                "authorization": {
+                    "$ref": "#/definitions/dto.CardAuthorizationRequest"
+                },
+                "card_number": {
+                    "type": "string"
+                },
+                "currency": {
+                    "type": "string"
+                },
+                "cvv": {
+                    "type": "string"
+                },
+                "email": {
+                    "type": "string"
+                },
+                "expiry_month": {
+                    "type": "integer"
+                },
+                "expiry_year": {
+                    "type": "integer"
+                },
+                "fullname": {
+                    "type": "string"
+                },
+                "phone_number": {
+                    "type": "string"
+                },
+                "redirect_url": {
+                    "type": "string"
+                },
+                "tx_ref": {
+                    "type": "string"
                 }
             }
         },
@@ -27492,6 +27773,24 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "updated_at": {
+                    "type": "string"
+                }
+            }
+        },
+        "dto.ValidateCardOTPRequest": {
+            "type": "object",
+            "required": [
+                "flw_ref",
+                "otp"
+            ],
+            "properties": {
+                "flw_ref": {
+                    "type": "string"
+                },
+                "otp": {
+                    "type": "string"
+                },
+                "type": {
                     "type": "string"
                 }
             }
