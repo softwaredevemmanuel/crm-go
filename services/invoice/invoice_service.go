@@ -114,7 +114,6 @@ func (s *InvoiceService) Create(req dto.CreateInvoiceRequest, createdBy *uuid.UU
 	return inv, nil
 }
 
-
 // ---------- Get ----------
 func (s *InvoiceService) GetByID(id uuid.UUID) (*models.Invoice, error) {
 	var inv models.Invoice
@@ -345,15 +344,49 @@ func (s *InvoiceService) Recalculate(invoiceID uuid.UUID) error {
 
 // ---------- Summary ----------
 func (s *InvoiceService) Summary() (*dto.InvoiceSummaryResponse, error) {
-	summary := &dto.InvoiceSummaryResponse{}
+    summary := &dto.InvoiceSummaryResponse{}
 
-	if err := s.DB.Model(&models.Invoice{}).Count(&summary.TotalInvoices).Error; err != nil {
-		return nil, err
-	}
-	_ = s.DB.Model(&models.Invoice{}).Select("COALESCE(SUM(total_cents),0)").Scan(&summary.TotalBilledCents).Error
-	_ = s.DB.Model(&models.Invoice{}).Select("COALESCE(SUM(amount_paid_cents),0)").Scan(&summary.TotalPaidCents).Error
-	_ = s.DB.Model(&models.Invoice{}).Select("COALESCE(SUM(amount_due_cents),0)").Scan(&summary.TotalDueCents).Error
-	_ = s.DB.Model(&models.Invoice{}).Where("status = ?", models.InvoiceOverdue).Count(&summary.OverdueCount).Error
+    today := time.Now().Format("2006-01-02")
 
-	return summary, nil
+    // Exclude cancelled invoices from financial calculations.
+    activeInvoices := s.DB.Model(&models.Invoice{}).
+        Where("status <> ?", models.InvoiceCancelled)
+
+    if err := s.DB.Model(&models.Invoice{}).
+        Count(&summary.TotalInvoices).Error; err != nil {
+        return nil, err
+    }
+
+    if err := activeInvoices.
+        Select("COALESCE(SUM(total_cents), 0)").
+        Scan(&summary.TotalBilledCents).Error; err != nil {
+        return nil, err
+    }
+
+    if err := s.DB.Model(&models.Invoice{}).
+	
+        Select("COALESCE(SUM(amount_paid_cents), 0)").
+        Scan(&summary.TotalPaidCents).Error; err != nil {
+        return nil, err
+    }
+
+    if err := activeInvoices.
+        Select("COALESCE(SUM(amount_due_cents), 0)").
+        Scan(&summary.TotalDueCents).Error; err != nil {
+        return nil, err
+    }
+
+    // Count overdue invoices, excluding cancelled and refunded invoices.
+    if err := s.DB.Model(&models.Invoice{}).
+        Where("due_at < ?", today).
+        Where("amount_due_cents > ?", 0).
+        Where("status NOT IN ?", []models.InvoiceStatus{
+            models.InvoiceCancelled,
+            models.InvoiceRefunded,
+        }).
+        Count(&summary.OverdueCount).Error; err != nil {
+        return nil, err
+    }
+
+    return summary, nil
 }

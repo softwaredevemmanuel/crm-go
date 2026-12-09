@@ -1,6 +1,8 @@
 
 package dto
 
+const DefaultCardRedirectURL = "https://google.com"
+
 // InitiateCardChargeRequest represents a direct card charge request.
 type InitiateCardChargeRequest struct {
 	Amount      interface{} `json:"amount" binding:"required"`

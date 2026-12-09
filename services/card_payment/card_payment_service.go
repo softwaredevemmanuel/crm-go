@@ -143,7 +143,7 @@ func (s *CardPaymentService) InitiateCharge(
 	}
 
 	if req.RedirectURL != "" {
-		payload["redirect_url"] = req.RedirectURL
+		payload["redirect_url"] = "https://hr-app-ecru-nine.vercel.app/admin/client/invoices/ee9378e5-76a8-46f9-91c7-e644eb3956eb/payment-callback"
 	}
 
 	// Add authorization details when required.
